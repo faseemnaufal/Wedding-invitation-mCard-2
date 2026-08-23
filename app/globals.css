@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-burg-deep: var(--burg-deep);
+  --color-burg-mid: var(--burg-mid);
+  --color-burg-light: var(--burg-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-muted: var(--gold-muted);
+  --color-cream: var(--cream);
+  --color-cream-muted: var(--cream-muted);
+  --color-paper: var(--paper);
+  --color-olive: var(--olive);
+  --color-brown: var(--brown);
+  /* legacy compat */
+  --color-primary: var(--burg-deep);
+  --color-secondary: var(--cream);
+  --color-muted: var(--gold-muted);
+  --color-accent: var(--gold);
+  --color-border: var(--gold);
+  --color-text: var(--cream);
+  --color-background: var(--burg-deep);
+  --font-display: var(--font-cormorant);
+  --font-serif: var(--font-cormorant);
+  --font-script: var(--font-script);
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  :root {
+    /* Burgundy palette */
+    --burg-deep: #4B1118;
+    --burg-mid: #5A171E;
+    --burg-light: #6E1E25;
+    --burg-panel: #3D0D13;
+
+    /* Gold palette */
+    --gold: #C9A35B;
+    --gold-light: #D8B96C;
+    --gold-muted: #A9874D;
+    --gold-dim: #8A6E3E;
+
+    /* Cream palette */
+    --cream: #F3E8D0;
+    --cream-muted: #DCCEB2;
+    --cream-dim: #C8BA9A;
+
+    /* Opening screen */
+    --paper: #E8DDC5;
+    --paper-dark: #D4C9AF;
+
+    /* Envelope */
+    --olive: #414B31;
+    --olive-dark: #333D26;
+    --olive-light: #4F5B3C;
+
+    /* Dark base */
+    --brown: #211714;
+
+    /* Legacy / compat */
+    --primary: #4B1118;
+    --secondary: #F3E8D0;
+    --muted: #A9874D;
+    --accent: #C9A35B;
+    --border: #C9A35B;
+    --text: #F3E8D0;
+    --background: #4B1118;
+  }
+}
+
+/* ===================== BASE ===================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--burg-deep);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ===================== FONT UTILITIES ===================== */
+.font-display {
+  font-family: var(--font-cormorant), "Georgia", serif;
+}
+
+.font-script {
+  font-family: var(--font-script), "cursive";
+}
+
+.font-serif {
+  font-family: var(--font-cormorant), "Georgia", serif;
+}
+
+.font-sans {
+  font-family: var(--font-inter), "system-ui", sans-serif;
+}
+
+/* ===================== TEXTILE BACKGROUND ===================== */
+.textile-bg {
+  position: relative;
+  background-color: var(--burg-deep);
+}
+
+.textile-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C9A35B' stroke-width='0.3' opacity='0.12'%3E%3C!-- Diamond lattice --%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C!-- Inner diamond --%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z'/%3E%3C!-- Center floral --%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C!-- Petal hints --%3E%3Cpath d='M40 34 Q44 37 40 40 Q36 37 40 34Z'/%3E%3Cpath d='M46 40 Q43 44 40 40 Q43 36 46 40Z'/%3E%3Cpath d='M40 46 Q36 43 40 40 Q44 43 40 46Z'/%3E%3Cpath d='M34 40 Q37 36 40 40 Q37 44 34 40Z'/%3E%3C!-- Corner dots --%3E%3Ccircle cx='0' cy='40' r='1.5'/%3E%3Ccircle cx='80' cy='40' r='1.5'/%3E%3Ccircle cx='40' cy='0' r='1.5'/%3E%3Ccircle cx='40' cy='80' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.textile-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== PARCHMENT BACKGROUND ===================== */
+.parchment-bg {
+  background-color: var(--paper);
+  /* NOTE: no position: relative here — caller controls positioning */
+}
+
+.parchment-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.5;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* ===================== GOLD SHIMMER ===================== */
+.gold-shimmer {
+  background: linear-gradient(
+    105deg,
+    var(--gold-dim) 0%,
+    var(--gold-light) 35%,
+    #E8D49A 50%,
+    var(--gold-light) 65%,
+    var(--gold-dim) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 163, 91, 0); opacity: 1; }
+  50% { box-shadow: 0 0 16px 4px rgba(201, 163, 91, 0.2); opacity: 0.85; }
+}
+
+@keyframes sealFade {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.7) translateY(-20px); }
+}
+
+@keyframes flapOpen {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-170deg); }
+}
+
+@keyframes cardRise {
+  0% { opacity: 0; transform: translateY(60px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes envelopeExpand {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes bgReveal {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* CSS classes for animations */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.9s ease-out forwards;
+}
+
+.scale-in {
+  opacity: 0;
+  animation: scaleIn 1.2s ease-out forwards;
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+.float-up {
+  animation: floatUp 3s ease-in-out infinite;
+}
+
+/* ===================== GOLD BORDER UTILITY ===================== */
+.gold-border {
+  border: 1px solid var(--gold);
+}
+
+.gold-border-thin {
+  border: 0.5px solid rgba(201, 163, 91, 0.6);
+}
+
+/* ===================== PANEL / CARD ===================== */
+.burg-panel {
+  background-color: rgba(61, 13, 19, 0.85);
+  border: 1px solid rgba(201, 163, 91, 0.45);
+  border-radius: 4px;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--burg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 2px;
+}
+
+/* ===================== HIDE SCROLLBAR (gallery) ===================== */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===================== GLASS (legacy compat) ===================== */
+.glass {
+  background: rgba(75, 17, 24, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 163, 91, 0.3);
+}
+
+/* ===================== ENVELOPE FLAP (3D perspective) ===================== */
+.envelope-container {
+  perspective: 800px;
+  perspective-origin: 50% 50%;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.envelope-flap.opening {
+  animation: flapOpen 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ===================== SECTION SAFE PADDING ===================== */
+.safe-bottom {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* ===================== INTERSECTION OBSERVER ANIMATION ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
